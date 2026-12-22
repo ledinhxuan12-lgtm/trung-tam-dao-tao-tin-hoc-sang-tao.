@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Trung tâm Đào tạo Tin học Sáng Tạo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: #173451;
+    background: white;
+}
+
+/* HEADER */
+header {
+    background: white;
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 10px #ccc;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo img {
+    width: 300px;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #0755a5;
+    padding: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #0755a5;
+    color: white;
+    border-radius: 25px;
+}
+
+/* BANNER */
+.banner {
+    min-height: 400px;
+    padding: 75px 10%;
+    color: white;
+
+    background:
+    linear-gradient(90deg,
+    rgba(0,60,120,0.95),
+    rgba(0,80,150,0.55)),
+    url("phongmay.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.banner h2 {
+    font-size: 30px;
+    font-style: italic;
+}
+
+.banner h1 {
+    font-size: 55px;
+    margin: 10px 0;
+}
+
+.banner h1 span {
+    color: #ff9800;
+}
+
+.banner p {
+    font-size: 19px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.button {
+    display: inline-block;
+    background: #ff9000;
+    color: white;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #e87500;
+    transform: translateY(-3px);
+}
+
+/* TIÊU ĐỀ */
+section {
+    padding: 45px 6%;
+}
+
+.title {
+    text-align: center;
+    color: #0755a5;
+    font-size: 30px;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+/* KHÓA HỌC */
+.courses {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.course {
+    padding: 25px;
+    border-radius: 12px;
+    background: #e0f1ff;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition: 0.3s;
+}
+
+.course:nth-child(2) {
+    background: #ffebdc;
+}
+
+.course:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px #0002;
+}
+
+.course .icon {
+    font-size: 45px;
+    color: #0871c5;
+}
+
+.course h3 {
+    color: #06477f;
+    margin-bottom: 10px;
+}
+
+.course p {
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.course a {
+    display: inline-block;
+    background: #0755a5;
+    color: white;
+    text-decoration: none;
+    padding: 9px 17px;
+    border-radius: 25px;
+}
+
+/* GIỚI THIỆU */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.about h2 {
+    color: #ff9000;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.about p {
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.about ul {
+    margin: 15px 0 20px 20px;
+    line-height: 2;
+}
+
+/* ƯU ĐIỂM */
+.benefits {
+    background: #e0f1ff;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    padding: 30px 5%;
+    gap: 15px;
+}
+
+.benefit {
+    color: #0755a5;
+    font-weight: bold;
+}
+
+.benefit .icon {
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+/* TÀI LIỆU - TIN TỨC */
+.info-section {
+    text-align: center;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+    background: #062d59;
+    color: white;
+    padding: 40px 6%;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+footer h3 {
+    margin-bottom: 15px;
+}
+
+footer p {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #ff9800;
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 30px;
+    border-top: 1px solid #ffffff55;
+    padding-top: 20px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .courses {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .banner h1 {
+        font-size: 42px;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .logo img {
+        width: 240px;
+        height: 65px;
+    }
+
+    nav a {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .banner {
+        padding: 65px 7%;
+    }
+
+    .banner h1 {
+        font-size: 36px;
+    }
+
+    .banner p {
+        font-size: 16px;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+
+    .course {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about img {
+        height: 230px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="logo">
+        <a href="#trangchu">
+            <img src="logo.jpg"
+            alt="Logo Trung tâm Tin học Sáng Tạo">
+        </a>
+    </div>
+
+    <nav>
+        <a href="#trangchu">Trang chủ</a>
+        <a href="#gioithieu">Giới thiệu</a>
+        <a href="#khoahoc">Khóa học</a>
+        <a href="#tailieu">Tài liệu học tập</a>
+        <a href="#tintuc">Tin tức</a>
+        <a href="#lienhe">Liên hệ</a>
+    </nav>
+
+</header>
+
+<!-- BANNER -->
+<div class="banner" id="trangchu">
+
+    <h2>Trung tâm Đào tạo</h2>
+
+    <h1>
+        Tin học <span>Sáng Tạo</span>
+    </h1>
+
+    <p>
+        Nơi khởi đầu cho hành trình chinh phục công nghệ
+        <br>
+        và xây dựng tương lai của bạn!
+    </p>
+
+    <a href="#khoahoc" class="button">
+        🎓 Đăng ký khóa học ngay →
+    </a>
+
+</div>
+
+<!-- KHÓA HỌC -->
+<section id="khoahoc">
+
+    <h2 class="title">Các Khóa Học Nổi Bật</h2>
+
+    <div class="courses">
+
+        <div class="course">
+
+            <div class="icon">🖥️</div>
+
+            <div>
+                <h3>Tin học văn phòng</h3>
+
+                <p>
+                    Làm chủ Word, Excel, PowerPoint
+                    nâng cao hiệu suất làm việc.
+                </p>
+
+                <a href="#lienhe">Tìm hiểu thêm →</a>
+            </div>
+
+        </div>
+
+        <div class="course">
+
+            <div class="icon">&lt;/&gt;</div>
+
+            <div>
+                <h3>Lập trình</h3>
+
+                <p>
+                    Học lập trình từ cơ bản đến nâng cao
+                    (Python, Java, Web...).
+                </p>
+
+                <a href="#lienhe">Tìm hiểu thêm →</a>
+            </div>
+
+        </div>
+
+        <div class="course">
+
+            <div class="icon">🌐</div>
+
+            <div>
+                <h3>Thiết kế website</h3>
+
+                <p>
+                    Tự tay xây dựng website chuyên nghiệp
+                    với HTML, CSS, JavaScript.
+                </p>
+
+                <a href="#lienhe">Tìm hiểu thêm →</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GIỚI THIỆU -->
+<section id="gioithieu">
+
+    <div class="about">
+
+        <img src="phongmay.jpg"
+        alt="Phòng máy Trung tâm Đào tạo Tin học Sáng Tạo">
+
+        <div>
+
+            <h2>Về chúng tôi</h2>
+
+            <p>
+                <b>Trung tâm Đào tạo Tin học Sáng Tạo</b>
+                là đơn vị chuyên đào tạo các khóa học Tin học
+                chất lượng cao, giúp học viên trang bị kiến thức
+                và kỹ năng thực tế, phục vụ học tập, công việc
+                và phát triển bản thân.
+            </p>
+
+            <ul>
+                <li>Đội ngũ giảng viên giàu kinh nghiệm</li>
+                <li>Chương trình học thực tiễn, dễ hiểu</li>
+                <li>Hỗ trợ học viên tận tâm</li>
+                <li>Môi trường học tập hiện đại</li>
+            </ul>
+
+            <a href="#lienhe" class="button">
+                Tìm hiểu thêm →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ƯU ĐIỂM -->
+<div class="benefits">
+
+    <div class="benefit">
+        <div class="icon">🏆</div>
+        <p>Chất lượng đào tạo<br>hàng đầu</p>
+    </div>
+
+    <div class="benefit">
+        <div class="icon">👥</div>
+        <p>Đội ngũ giảng viên<br>chuyên nghiệp</p>
+    </div>
+
+    <div class="benefit">
+        <div class="icon">🎧</div>
+        <p>Hỗ trợ học viên<br>24/7</p>
+    </div>
+
+    <div class="benefit">
+        <div class="icon">🏅</div>
+        <p>Chứng chỉ uy tín<br>sau khóa học</p>
+    </div>
+
+</div>
+
+<!-- TÀI LIỆU -->
+<section id="tailieu">
+
+    <h2 class="title">Tài Liệu Học Tập</h2>
+
+    <div class="info-section">
+        <p>
+            Cung cấp tài liệu Word, Excel, PowerPoint
+            và các tài liệu lập trình cho học viên.
+        </p>
+    </div>
+
+</section>
+
+<!-- TIN TỨC -->
+<section id="tintuc">
+
+    <h2 class="title">Tin Tức & Hoạt Động</h2>
+
+    <div class="info-section">
+        <p>
+            Cập nhật thông báo, lịch khai giảng
+            và các hoạt động mới nhất của trung tâm.
+        </p>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="lienhe">
+
+    <div class="footer-content">
+
+        <div>
+            <h3>TRUNG TÂM ĐÀO TẠO</h3>
+
+            <h3>TIN HỌC SÁNG TẠO</h3>
+
+            <p>
+                Sáng tạo • Trí tuệ • Tương lai
+            </p>
+        </div>
+
+        <div>
+            <h3>Thông tin liên hệ</h3>
+
+            <p>☎ Điện thoại: 0987 654 321</p>
+
+            <p>
+                ✉ Email: daotaotinhoc@sangtao.vn
+            </p>
+
+            <p>
+                📍 Địa chỉ: Quy Nhơn, Gia Lai, Việt Nam
+            </p>
+        </div>
+
+        <div>
+            <h3>Kết nối với chúng tôi</h3>
+
+            <p>
+                <a href="#">Facebook</a>
+            </p>
+
+            <p>
+                <a href="#">YouTube</a>
+            </p>
+
+            <p>
+                <a href="#">GitHub</a>
+            </p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Trung tâm Đào tạo Tin học Sáng Tạo.
+        Tất cả quyền được bảo lưu.
+    </div>
+
+</footer>
+
+</body>
+</html>
